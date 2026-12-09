@@ -117,7 +117,7 @@ RUN apt-get update && \
     tzdata \
     xfonts-75dpi \
     xfonts-base && \
-    # wkhtmltopdf (bookworm build — only version compatible with Odoo 20)
+    # wkhtmltopdf with patched Qt (upstream bookworm build)
     dpkg -i /tmp/wkhtmltox.deb && \
     rm /tmp/wkhtmltox.deb && \
     apt-get clean && \
