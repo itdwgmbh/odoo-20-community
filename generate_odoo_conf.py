@@ -63,7 +63,7 @@ OPTIONS = [
     ("limit_time_real", "ODOO_LIMIT_TIME_REAL", "1200"),
     ("limit_time_real_cron", "ODOO_LIMIT_TIME_REAL_CRON", "3600"),
     # Logging
-    ("log_handler", "ODOO_LOG_HANDLER", "['werkzeug:CRITICAL','odoo:WARNING']"),
+    ("log_handler", "ODOO_LOG_HANDLER", ":INFO"),
     ("log_level", "ODOO_LOG_LEVEL", "info"),
     ("log_db", "ODOO_LOG_DB", ""),
     ("log_db_level", "ODOO_LOG_DB_LEVEL", "warning"),
