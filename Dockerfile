@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /opt/odoo/src && \
-    curl -fsSL https://api.github.com/repos/odoo/odoo/tarball/19.0 | \
+    curl -fsSL https://api.github.com/repos/odoo/odoo/tarball/20.0 | \
     tar -xz --strip-components=1 -C /opt/odoo/src
 
 COPY ./requirements.txt /tmp/
@@ -33,12 +33,12 @@ ARG BUILD_DATE
 ARG ODOO_VERSION
 ARG DEBIAN_FRONTEND=noninteractive
 
-LABEL org.opencontainers.image.title="Odoo 19 Community" \
-      org.opencontainers.image.description="Odoo 19 Community Edition" \
+LABEL org.opencontainers.image.title="Odoo 20 Community" \
+      org.opencontainers.image.description="Odoo 20 Community Edition" \
       org.opencontainers.image.version="${ODOO_VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.authors="IT-DW GmbH <oss@it-dw.com>" \
-      org.opencontainers.image.source="https://github.com/itdwgmbh/odoo-19-community"
+      org.opencontainers.image.source="https://github.com/itdwgmbh/odoo-20-community"
 
 ENV LANG=C.UTF-8 \
     PYTHONUNBUFFERED=1 \
@@ -74,12 +74,14 @@ RUN apt-get update && \
     python3-fonttools \
     python3-gevent \
     python3-greenlet \
+    python3-h11 \
     python3-idna \
     python3-jinja2 \
     python3-jwt \
     python3-ldap \
     python3-libsass \
     python3-magic \
+    python3-markdown2 \
     python3-markupsafe \
     python3-num2words \
     python3-oauthlib \
@@ -101,7 +103,6 @@ RUN apt-get update && \
     python3-simplejson \
     python3-slugify \
     python3-stdnum \
-    python3-tz \
     python3-urllib3 \
     python3-vobject \
     python3-werkzeug \
@@ -116,7 +117,7 @@ RUN apt-get update && \
     tzdata \
     xfonts-75dpi \
     xfonts-base && \
-    # wkhtmltopdf (bookworm build — only version compatible with Odoo 19)
+    # wkhtmltopdf (bookworm build — only version compatible with Odoo 20)
     dpkg -i /tmp/wkhtmltox.deb && \
     rm /tmp/wkhtmltox.deb && \
     apt-get clean && \

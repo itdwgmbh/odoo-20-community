@@ -46,7 +46,7 @@ jobs:
       - name: Fetch Odoo version from nightly
         id: odoo
         run: |
-          ODOO_VERSION=$(curl -sfL https://nightly.odoo.com/19.0/nightly/deb/odoo_19.0.latest_amd64.changes | grep -E '^Version:' | awk '{print $2}')
+          ODOO_VERSION=$(curl -sfL https://nightly.odoo.com/20.0/nightly/deb/odoo_20.0.latest_amd64.changes | grep -E '^Version:' | awk '{print $2}')
           echo "ODOO_VERSION=${ODOO_VERSION}" >> $GITHUB_OUTPUT
           echo "Odoo version: ${ODOO_VERSION}"
 
@@ -69,7 +69,7 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           labels: |
-            org.opencontainers.image.description=Odoo 19 Community Edition
+            org.opencontainers.image.description=Odoo 20 Community Edition
 
       - name: Build and push by digest
         id: build

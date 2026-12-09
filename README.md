@@ -1,6 +1,6 @@
-# Odoo 19 Community Docker Image
+# Odoo 20 Community Docker Image
 
-Multi-arch Docker image for Odoo 19 Community Edition with IT-DW addons. `odoo.conf` is generated at container start from environment variables.
+Multi-arch Docker image for Odoo 20 Community Edition with IT-DW addons. `odoo.conf` is generated at container start from environment variables.
 
 ## Quick Start
 
@@ -9,7 +9,7 @@ docker run -d \
   -p 8069:8069 \
   -e DB_HOST=your-postgres-host \
   -e DB_PASSWORD=your-password \
-  ghcr.io/itdwgmbh/odoo-19-community:latest
+  ghcr.io/itdwgmbh/odoo-20-community:latest
 ```
 
 `docker compose up` starts Odoo with PostgreSQL locally.
@@ -30,11 +30,11 @@ Published images carry an SBOM and SLSA provenance attestation, and a keyless co
 
 ```bash
 cosign verify \
-  --certificate-identity-regexp 'https://github.com/itdwgmbh/odoo-19-community/.github/workflows/docker-publish.yml@.*' \
+  --certificate-identity-regexp 'https://github.com/itdwgmbh/odoo-20-community/.github/workflows/docker-publish.yml@.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/itdwgmbh/odoo-19-community@sha256:<digest>
+  ghcr.io/itdwgmbh/odoo-20-community@sha256:<digest>
 
-docker buildx imagetools inspect ghcr.io/itdwgmbh/odoo-19-community:latest \
+docker buildx imagetools inspect ghcr.io/itdwgmbh/odoo-20-community:latest \
   --format '{{ json (index .SBOM "linux/amd64").SPDX }}'
 ```
 
