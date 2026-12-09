@@ -1,6 +1,6 @@
 {
     "name": "IT-DW Branding",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Customizations",
     "summary": "IT-DW corporate identity for the Odoo backend, login, emails and reports",
     "description": """

@@ -4,7 +4,7 @@
     <!--
         Replace Odoo's default `<Dropdown>` apps menu (a vertical list of
         plain text items) with the IT-DW fullscreen tile grid. Mobile
-        (`env.isSmall`) keeps the standard sidebar drawer untouched —
+        (`ui.isSmall`) keeps the standard sidebar drawer untouched —
         the tile grid is desktop-only.
     -->
     <t t-name="itdw_branding.NavBar.AppsMenu"
@@ -12,8 +12,8 @@
        t-inherit-mode="extension">
         <xpath expr="//Dropdown" position="replace">
             <AppsMenu menuClass="this.itdwAppsmenuClass">
-                <button data-hotkey="h" title="Home Menu">
-                    <i class="oi oi-apps"/>
+                <button data-hotkey="h" title="Home Menu" data-available-offline="">
+                    <i class="oi" data-icon="apps"/>
                 </button>
                 <t t-set-slot="content">
                     <a t-foreach="this.appMenuService.getAppsMenuItems()"

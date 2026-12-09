@@ -20,6 +20,14 @@ _SENDER_NOT_FOUND_MARKERS = (
 )
 
 
+# Odoo-internal directives for its SMTP transport, which rewrites the displayed
+# To/Cc from them and strips them. Graph delivers to every listed recipient,
+# so they cannot be applied here.
+_INTERNAL_HEADERS = frozenset(
+    {"x-forge-to", "x-msg-to-add", "x-msg-cc-add", "x-msg-to-consolidate"}
+)
+
+
 def _addresses(recipients):
     return [r["emailAddress"]["address"] for r in recipients if r.get("emailAddress", {}).get("address")]
 
@@ -313,6 +321,8 @@ class IrMailServer(models.Model):
         # Graph message object or are set by the service itself.
         out = []
         for name, value in message.items():
+            if name.lower() in _INTERNAL_HEADERS:
+                continue
             if name.lower().startswith("x-"):
                 out.append({"name": name, "value": str(value)})
         return out

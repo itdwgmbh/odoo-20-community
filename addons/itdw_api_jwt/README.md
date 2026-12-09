@@ -1,6 +1,6 @@
 # JWT API authentication
 
-Accepts JWTs wherever Odoo 19 checks bearer authentication (`/json/2/`,
+Accepts JWTs wherever Odoo 20 checks bearer authentication (`/json/2/`,
 `/json/1/`, `/doc-bearer/`). Bearer values that are not JWTs (API keys) and
 browser sessions continue to use Odoo's native bearer authentication. The
 module does not issue tokens; an external issuer signs them.

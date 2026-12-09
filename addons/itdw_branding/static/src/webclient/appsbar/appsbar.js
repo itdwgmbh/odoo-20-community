@@ -2,7 +2,7 @@
  * IT-DW apps sidebar — vertical bar of installed-app icons.
  */
 
-import { Component, onWillUnmount } from "@odoo/owl";
+import { Component } from "@odoo/owl";
 import { session } from "@web/session";
 import { useService } from "@web/core/utils/hooks";
 
@@ -17,21 +17,12 @@ const APPSBAR_LOGO_URL_NEUTRALIZED =
 
 export class AppsBar extends Component {
     static template = "itdw_branding.AppsBar";
-    static props = {};
 
     setup() {
         this.appMenu = useService("itdw_app_menu");
         this.logoUrl = session.is_neutralized
             ? APPSBAR_LOGO_URL_NEUTRALIZED
             : APPSBAR_LOGO_URL;
-        // Re-render when the user navigates between apps so the active
-        // highlight follows them without manual subscription bookkeeping
-        // in every callsite.
-        const onAppChanged = () => this.render();
-        this.env.bus.addEventListener("MENUS:APP-CHANGED", onAppChanged);
-        onWillUnmount(() => {
-            this.env.bus.removeEventListener("MENUS:APP-CHANGED", onAppChanged);
-        });
     }
 
     get apps() {

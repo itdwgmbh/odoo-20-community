@@ -41,7 +41,7 @@ class AzureDocumentIntelligence(models.AbstractModel):
     # ------------------------------------------------------------------
 
     def _get_param(self, key, default=""):
-        return self.env["ir.config_parameter"].sudo().get_param(key, default)
+        return self.env["ir.config_parameter"].sudo().get_str(key, default)
 
     def _endpoint(self):
         return (self._get_param("azure_ai.di_endpoint") or "").rstrip("/")

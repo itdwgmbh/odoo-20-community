@@ -9,7 +9,7 @@
         <record id="base.main_company" model="res.company">
             <field
                 name="logo"
-                type="base64"
+                type="bytes"
                 file="itdw_branding/static/src/img/itdw_logo.png"
             />
         </record>

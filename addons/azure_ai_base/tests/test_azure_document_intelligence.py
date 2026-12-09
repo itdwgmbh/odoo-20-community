@@ -79,8 +79,8 @@ class TestAzureDocumentIntelligence(TransactionCase):
     def setUp(self):
         super().setUp()
         params = self.env["ir.config_parameter"].sudo()
-        params.set_param("azure_ai.di_endpoint", "https://foundry.example.com/")
-        params.set_param("azure_ai.di_timeout", "30")
+        params.set_str("azure_ai.di_endpoint", "https://foundry.example.com/")
+        params.set_str("azure_ai.di_timeout", "30")
         # _analyze authenticates through ms.entra.auth; stub it so these tests
         # only exercise the Document Intelligence layer.
         patcher = patch.object(
@@ -161,7 +161,7 @@ class TestAzureDocumentIntelligence(TransactionCase):
         self.assertEqual(error, "bad pdf")
 
     def test_analyze_gives_up_after_the_timeout(self):
-        self.env["ir.config_parameter"].sudo().set_param("azure_ai.di_timeout", "0")
+        self.env["ir.config_parameter"].sudo().set_str("azure_ai.di_timeout", "0")
         submit = _Response(
             status_code=202,
             headers={"Operation-Location": "https://foundry.example.com/op/1"},
@@ -177,7 +177,7 @@ class TestAzureDocumentIntelligence(TransactionCase):
         self.assertIn("did not finish", error)
 
     def test_analyze_without_endpoint_fails_before_any_request(self):
-        self.env["ir.config_parameter"].sudo().set_param("azure_ai.di_endpoint", "")
+        self.env["ir.config_parameter"].sudo().set_str("azure_ai.di_endpoint", "")
         with patch.object(di_module.requests, "post") as post:
             ok, error = self.di._analyze("prebuilt-invoice", b"x")
         self.assertFalse(ok)

@@ -1,6 +1,6 @@
 {
     "name": "Outbound Mail via Microsoft Graph",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "category": "Tools",
     "summary": "Send outbound mail through Microsoft Graph sendMail instead of SMTP",
     "description": """

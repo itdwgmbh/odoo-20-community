@@ -108,7 +108,7 @@ class MsEntraAuth(models.AbstractModel):
     # Configuration
     # ------------------------------------------------------------------
     def _get_param(self, key, default=""):
-        value = self.env["ir.config_parameter"].sudo().get_param(key, default)
+        value = self.env["ir.config_parameter"].sudo().get_str(key, default)
         return (value or "").strip()
 
     def _get_credentials(self):

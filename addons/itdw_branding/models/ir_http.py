@@ -9,7 +9,5 @@ class IrHttp(models.AbstractModel):
         # components (e.g. the appsbar) can swap statically-served logos
         # that don't go through the company_logo controller.
         info = super().session_info()
-        info["is_neutralized"] = bool(
-            self.env["ir.config_parameter"].sudo().get_param("database.is_neutralized")
-        )
+        info["is_neutralized"] = self.env["ir.config_parameter"].sudo().get_bool("database.is_neutralized")
         return info

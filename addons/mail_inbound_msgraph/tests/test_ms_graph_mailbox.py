@@ -252,15 +252,19 @@ class TestMsGraphMailbox(TransactionCase):
     # Ingestion
     # ------------------------------------------------------------------
 
-    def test_ingest_delegates_to_mail_gateway(self):
-        mime = b"Subject: hi\r\n\r\nbody"
-        with patch.object(
-            type(self.env["mail.thread"]), "message_process", return_value=42
-        ) as process:
-            ok, thread_id = self.mailbox._ingest_message(mime, model="mail.channel")
+    def test_ingest_routes_through_mail_gateway(self):
+        mime = (
+            b"From: sender@example.com\r\n"
+            b"To: inbox@example.com\r\n"
+            b"Message-Id: <ingest-1@example.com>\r\n"
+            b"Subject: hi\r\n\r\nbody"
+        )
+        ok, thread_id = self.mailbox._ingest_message(mime, model="res.partner")
         self.assertTrue(ok)
-        self.assertEqual(thread_id, 42)
-        self.assertEqual(process.call_args.args, ("mail.channel", mime))
+        message = self.env["mail.message"].search(
+            [("message_id", "=", "<ingest-1@example.com>")]
+        )
+        self.assertEqual((message.model, message.res_id), ("res.partner", thread_id))
 
     def test_ingest_reports_ignored_message(self):
         with patch.object(

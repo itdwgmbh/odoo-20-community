@@ -1,9 +1,9 @@
-import base64
 import hashlib
 import logging
 
 from odoo import Command, _, api, fields, models, modules
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.binary import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
@@ -257,7 +257,8 @@ class InvoiceInbound(models.Model):
         for vals in vals_list:
             self._check_manager_fields(vals)
             if vals.get("file") and not vals.get("file_checksum"):
-                vals["file_checksum"] = self._checksum(base64.b64decode(vals["file"]))
+                file = self._fields["file"].convert_to_cache(vals["file"], self)
+                vals["file_checksum"] = self._checksum(file.content)
             # Not a required field: an upload has a file long before it has a
             # name, and blocking the save on one would be in the way.
             if not vals.get("name"):
@@ -279,7 +280,7 @@ class InvoiceInbound(models.Model):
         """Create one invoice from raw file bytes."""
         return self.create(
             {
-                "file": base64.b64encode(content),
+                "file": BinaryBytes(content),
                 "file_name": file_name,
                 "file_checksum": self._checksum(content),
                 **(values or {}),
@@ -331,15 +332,9 @@ class InvoiceInbound(models.Model):
         return True
 
     def _content(self):
-        """The invoice file as raw bytes.
-
-        `bin_size` must be off: with it, reading a Binary gives the human
-        readable size instead of the payload, and the web client sets it on
-        every form read — so a button pressed on the form would otherwise hand
-        the extractor the string "6.23 Kb".
-        """
+        """The invoice file as raw bytes."""
         self.ensure_one()
-        return base64.b64decode(self.with_context(bin_size=False).file or b"")
+        return self.file.content if self.file else b""
 
     def _extract(self, overwrite=False):
         """Fill the header fields from the file. Returns (ok, message)."""
@@ -622,9 +617,9 @@ class InvoiceInbound(models.Model):
     def _mailbox_settings(self):
         params = self.env["ir.config_parameter"].sudo()
         return {
-            "upn": params.get_param("invoice_inbound.mailbox"),
-            "folder": params.get_param("invoice_inbound.folder") or "inbox",
-            "processed_folder": params.get_param("invoice_inbound.processed_folder"),
+            "upn": params.get_str("invoice_inbound.mailbox"),
+            "folder": params.get_str("invoice_inbound.folder") or "inbox",
+            "processed_folder": params.get_str("invoice_inbound.processed_folder"),
         }
 
     @api.model
@@ -771,7 +766,7 @@ class InvoiceInbound(models.Model):
         without an Azure resource leaves its invoices pending rather than
         marking every one of them failed.
         """
-        endpoint = self.env["ir.config_parameter"].sudo().get_param(
+        endpoint = self.env["ir.config_parameter"].sudo().get_str(
             "azure_ai.di_endpoint"
         )
         if not endpoint:

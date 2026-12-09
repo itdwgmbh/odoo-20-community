@@ -3,6 +3,7 @@ import logging
 from odoo import http
 from odoo.addons.web.controllers.binary import Binary
 from odoo.http import request
+from odoo.http.stream import Stream
 from odoo.tools.misc import file_path
 
 _logger = logging.getLogger(__name__)
@@ -15,7 +16,7 @@ class ItdwBrandingBinary(Binary):
     def company_logo(self, dbname=None, **kw):
         if request.db and self._itdw_is_neutralized():
             try:
-                return http.Stream.from_path(file_path(NEUTRALIZED_LOGO)).get_response()
+                return Stream.from_path(file_path(NEUTRALIZED_LOGO)).get_response()
             except Exception:
                 _logger.warning(
                     "Neutralized logo missing at %s, serving default",
@@ -30,8 +31,8 @@ class ItdwBrandingBinary(Binary):
         # `database.is_neutralized` config parameter is the canonical signal.
         # Only reached with `request.db` set, so the env and cursor exist —
         # the same branch of the overridden route queries res_company directly.
-        return bool(
+        return (
             request.env["ir.config_parameter"]
             .sudo()
-            .get_param("database.is_neutralized")
+            .get_bool("database.is_neutralized")
         )

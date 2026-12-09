@@ -1,6 +1,6 @@
 {
     "name": "Azure AI Base",
-    "version": "19.0.2.0.0",
+    "version": "20.0.2.0.0",
     "category": "Technical",
     "summary": "Azure AI Document Intelligence client",
     "description": """

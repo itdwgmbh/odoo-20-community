@@ -112,7 +112,7 @@ class TestInvoiceInboundAccess(TransactionCase):
         with self.assertRaises(AccessError):
             self.Invoice.with_user(self.user).create(
                 {
-                    "file": base64.b64encode(self.pdf),
+                    "file": base64.b64encode(self.pdf).decode(),
                     "file_name": "invoice.pdf",
                     "state": "paid",
                 }

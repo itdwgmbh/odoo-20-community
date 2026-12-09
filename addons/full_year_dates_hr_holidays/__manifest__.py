@@ -1,6 +1,6 @@
 {
     "name": "Full Year Dates for Time Off",
-    "version": "19.0.1.0.3",
+    "version": "20.0.1.0.3",
     "category": "Tools",
     "summary": "Show the year on Time Off approval cards",
     "author": "IT-DW GmbH",

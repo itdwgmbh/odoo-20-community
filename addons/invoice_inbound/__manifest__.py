@@ -1,6 +1,6 @@
 {
     "name": "Inbound Invoice Management",
-    "version": "19.0.1.1.0",
+    "version": "20.0.1.1.0",
     "category": "Accounting",
     "summary": "Inbox for supplier invoices with e-invoice and OCR field extraction",
     "description": """
@@ -23,8 +23,7 @@
     "depends": ["mail", "mail_inbound_msgraph", "azure_ai_base"],
     "data": [
         "security/invoice_inbound_groups.xml",
-        "security/ir.model.access.csv",
-        "security/invoice_inbound_security.xml",
+        "security/ir.access.csv",
         "views/invoice_inbound_views.xml",
         "views/res_config_settings_views.xml",
         "views/invoice_inbound_menus.xml",

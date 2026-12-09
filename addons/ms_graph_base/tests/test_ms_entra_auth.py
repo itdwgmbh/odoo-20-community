@@ -90,7 +90,7 @@ class TestMsEntraAuth(TransactionCase):
     def _configure(self, **params):
         config = self.env["ir.config_parameter"].sudo()
         for key, value in params.items():
-            config.set_param(f"ms_graph.{key}", value)
+            config.set_str(f"ms_graph.{key}", value)
 
     def _patch_post(self, *responses):
         queue = iter(responses)
@@ -617,9 +617,9 @@ class TestMsGraphServiceAuth(TransactionCase):
 
     def test_graph_request_sends_the_entra_token(self):
         config = self.env["ir.config_parameter"].sudo()
-        config.set_param("ms_graph.tenant_id", TENANT)
-        config.set_param("ms_graph.client_id", CLIENT)
-        config.set_param("ms_graph.client_secret", "s3cr3t")
+        config.set_str("ms_graph.tenant_id", TENANT)
+        config.set_str("ms_graph.client_id", CLIENT)
+        config.set_str("ms_graph.client_secret", "s3cr3t")
 
         with (
             patch.object(
@@ -641,9 +641,9 @@ class TestMsGraphServiceAuth(TransactionCase):
 
     def test_graph_request_reports_the_auth_failure(self):
         config = self.env["ir.config_parameter"].sudo()
-        config.set_param("ms_graph.tenant_id", "")
-        config.set_param("ms_graph.client_id", "")
-        config.set_param("ms_graph.client_secret", "")
+        config.set_str("ms_graph.tenant_id", "")
+        config.set_str("ms_graph.client_id", "")
+        config.set_str("ms_graph.client_secret", "")
 
         ok, error = self.service._graph_request("GET", "/me")
         self.assertFalse(ok)
@@ -651,9 +651,9 @@ class TestMsGraphServiceAuth(TransactionCase):
 
     def _graph_with(self, responses):
         config = self.env["ir.config_parameter"].sudo()
-        config.set_param("ms_graph.tenant_id", TENANT)
-        config.set_param("ms_graph.client_id", CLIENT)
-        config.set_param("ms_graph.client_secret", "s3cr3t")
+        config.set_str("ms_graph.tenant_id", TENANT)
+        config.set_str("ms_graph.client_id", CLIENT)
+        config.set_str("ms_graph.client_secret", "s3cr3t")
         with (
             patch.object(
                 ms_entra_auth.requests, "post", return_value=_Response(_token_body())

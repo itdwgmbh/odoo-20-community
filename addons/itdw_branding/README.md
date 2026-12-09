@@ -46,7 +46,7 @@ argument is quoted, gets prefixed, and silently invalidates the whole
 
 - CTA button colors come from `res.company.email_secondary_color` and
   `email_primary_color`, written on install and on every upgrade.
-- The notification footer names the sending company instead of Odoo. Odoo 19
+- The notification footer names the sending company instead of Odoo. Odoo 20
   renders that footer only when the sender passes
   `email_notification_allow_footer` or `email_notification_force_footer` in the
   context; by default no footer is emitted at all.

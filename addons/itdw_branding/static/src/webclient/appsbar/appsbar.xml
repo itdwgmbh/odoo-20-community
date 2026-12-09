@@ -4,8 +4,8 @@
     <t t-name="itdw_branding.AppsBar">
         <nav class="itdw_appsbar" role="navigation" aria-label="Apps">
             <ul class="itdw_appsbar_menu">
-                <t t-foreach="apps" t-as="app" t-key="app.id">
-                    <li t-att-class="'itdw_appsbar_item' + (app.id === currentAppId ? ' itdw_appsbar_item_active' : '')">
+                <t t-foreach="this.apps" t-as="app" t-key="app.id">
+                    <li t-att-class="'itdw_appsbar_item' + (app.id === this.currentAppId ? ' itdw_appsbar_item_active' : '')">
                         <a class="itdw_appsbar_link"
                            t-att-href="app.href"
                            t-att-data-menu-id="app.id"
@@ -22,7 +22,7 @@
                 </t>
             </ul>
             <div class="itdw_appsbar_logo">
-                <img t-att-src="logoUrl" alt="IT-DW"/>
+                <img t-att-src="this.logoUrl" alt="IT-DW"/>
             </div>
         </nav>
     </t>

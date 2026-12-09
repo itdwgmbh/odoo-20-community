@@ -347,7 +347,7 @@ class MsGraphMailbox(models.AbstractModel):
         """
         try:
             with self.env.cr.savepoint():
-                routed_id = self.env["mail.thread"].message_process(
+                thread = self.env["mail.thread"].message_process(
                     model,
                     mime,
                     custom_values=custom_values,
@@ -365,4 +365,4 @@ class MsGraphMailbox(models.AbstractModel):
                 },
             )
             return False, str(e)
-        return True, routed_id or False
+        return True, thread.id if thread else False

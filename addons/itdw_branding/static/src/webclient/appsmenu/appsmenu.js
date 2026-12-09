@@ -16,37 +16,31 @@ export class AppsMenu extends Dropdown {
         super.setup();
         this.commandService = useService("command");
         this._commandPaletteOpen = false;
-        useEffect(
-            (isOpen) => {
-                if (!isOpen) {
+        useEffect(() => {
+            if (!this.state.isOpen) {
+                return;
+            }
+            const onKeydown = (ev) => {
+                if (
+                    this._commandPaletteOpen ||
+                    ev.key.length !== 1 ||
+                    ev.ctrlKey ||
+                    ev.altKey ||
+                    ev.metaKey
+                ) {
                     return;
                 }
-                const onKeydown = (ev) => {
-                    if (
-                        this._commandPaletteOpen ||
-                        ev.key.length !== 1 ||
-                        ev.ctrlKey ||
-                        ev.altKey ||
-                        ev.metaKey
-                    ) {
-                        return;
-                    }
-                    this._commandPaletteOpen = true;
-                    this.commandService.openMainPalette(
-                        { searchValue: `/${ev.key}` },
-                        () => {
-                            this._commandPaletteOpen = false;
-                        },
-                    );
-                };
-                window.addEventListener("keydown", onKeydown);
-                return () => {
-                    window.removeEventListener("keydown", onKeydown);
+                this._commandPaletteOpen = true;
+                this.commandService.openMainPalette({ searchValue: `/${ev.key}` }, () => {
                     this._commandPaletteOpen = false;
-                };
-            },
-            () => [this.state.isOpen],
-        );
+                });
+            };
+            window.addEventListener("keydown", onKeydown);
+            return () => {
+                window.removeEventListener("keydown", onKeydown);
+                this._commandPaletteOpen = false;
+            };
+        });
         // Close the menu when the user navigates to an action (clicking a
         // tile fires this via the menu service).
         useBus(this.env.bus, "ACTION_MANAGER:UI-UPDATED", () => this.state.close());

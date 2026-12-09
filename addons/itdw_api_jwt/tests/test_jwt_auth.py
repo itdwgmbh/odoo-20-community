@@ -168,7 +168,7 @@ class TestJwtAuthentication(HttpCase):
         self.authenticate(self.user.login, self.user.login)
         self.assertEqual(self._call(headers=session_headers).status_code, 200)
 
-        self.env["ir.config_parameter"].sudo().set_param("api_jwt.jwt_only", True)
+        self.env["ir.config_parameter"].sudo().set_bool("api_jwt.jwt_only", True)
         self.assertEqual(self._call(key).status_code, 401)
         self.assertEqual(self._call(headers=session_headers).status_code, 401)
         self.assertEqual(self._call(self._token()).status_code, 200)

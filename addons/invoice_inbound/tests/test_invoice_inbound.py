@@ -52,14 +52,14 @@ class TestInvoiceInbound(TransactionCase):
 
     def test_create_computes_the_checksum_when_only_a_file_is_given(self):
         invoice = self.Invoice.create(
-            {"file": base64.b64encode(self.scan_pdf), "file_name": "x.pdf"}
+            {"file": base64.b64encode(self.scan_pdf).decode(), "file_name": "x.pdf"}
         )
         self.assertEqual(
             invoice.file_checksum, hashlib.sha256(self.scan_pdf).hexdigest()
         )
 
     def test_a_file_without_a_name_still_gets_one(self):
-        invoice = self.Invoice.create({"file": base64.b64encode(self.scan_pdf)})
+        invoice = self.Invoice.create({"file": base64.b64encode(self.scan_pdf).decode()})
         self.assertTrue(invoice.name)
 
     # ------------------------------------------------------------------
@@ -246,7 +246,7 @@ class TestInvoiceInbound(TransactionCase):
     # ------------------------------------------------------------------
 
     def test_the_ocr_cron_does_nothing_until_azure_is_configured(self):
-        self.env["ir.config_parameter"].sudo().set_param("azure_ai.di_endpoint", "")
+        self.env["ir.config_parameter"].sudo().set_str("azure_ai.di_endpoint", "")
         invoice = self._create(self.scan_pdf)
         with patch.object(
             type(self.env["azure.document.intelligence"]), "_analyze"
@@ -259,10 +259,8 @@ class TestInvoiceInbound(TransactionCase):
     # Reading the file back
     # ------------------------------------------------------------------
 
-    def test_the_file_is_read_as_bytes_even_with_bin_size_set(self):
-        # The web client sets bin_size on form reads, which turns a Binary into
-        # its human readable size. Extraction must not see that.
-        invoice = self._create(self.einvoice_pdf).with_context(bin_size=True)
+    def test_the_file_is_read_back_as_raw_bytes(self):
+        invoice = self._create(self.einvoice_pdf)
         self.assertEqual(invoice._content(), self.einvoice_pdf)
         invoice.invoice_number = False
         invoice.action_extract()

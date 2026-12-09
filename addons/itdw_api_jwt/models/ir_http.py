@@ -7,7 +7,6 @@ import requests
 from odoo import models
 from odoo.exceptions import AccessDenied
 from odoo.http import request
-from odoo.tools.misc import str2bool
 from werkzeug.datastructures import WWWAuthenticate
 from werkzeug.exceptions import Unauthorized
 
@@ -76,25 +75,22 @@ class IrHttp(models.AbstractModel):
     _inherit = "ir.http"
 
     @classmethod
-    def _auth_method_bearer(cls):
+    def _auth_method_bearer(cls, routing):
         # Native API keys are hex; a three-part token is a JWT and never
         # falls back to API key authentication.
         match = _BEARER.match(request.httprequest.headers.get("Authorization", ""))
         token = match.group(1) if match else ""
         if token.count(".") != 2:
-            jwt_only = (
-                request.env["ir.config_parameter"].sudo().get_param("api_jwt.jwt_only")
-            )
-            if str2bool(jwt_only, False):
+            if request.env["ir.config_parameter"].sudo().get_bool("api_jwt.jwt_only"):
                 raise _unauthorized("A JWT is required")
-            return super()._auth_method_bearer()
+            return super()._auth_method_bearer(routing)
 
         uid = cls._jwt_uid(token)
         if request.env.uid and request.env.uid != uid:
             raise AccessDenied("Session user does not match the JWT user")
         request.update_env(user=uid)
         request.session.can_save = False
-        cls._auth_method_user()
+        cls._auth_method_user(routing)
 
     @classmethod
     def _jwt_uid(cls, token):

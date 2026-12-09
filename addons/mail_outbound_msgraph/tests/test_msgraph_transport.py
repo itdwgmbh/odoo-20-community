@@ -15,6 +15,7 @@ def _build_message(html=None, text=None, attachments=()):
     msg["Reply-To"] = "noreply@example.com"
     msg["Message-Id"] = "<unit-test@example.com>"
     msg["X-Odoo-Objects"] = "mail.template-42"
+    msg["X-Msg-Cc-Add"] = "eve@example.com"  # Odoo-internal, must be skipped
     msg["Received"] = "from foo by bar"  # non-X header, must be skipped
     if text is None and html is None:
         text = "plain"
@@ -81,6 +82,7 @@ class TestMsGraphTransport(TransactionCase):
         ]
         names = [h["name"] for h in headers]
         self.assertIn("X-Odoo-Objects", names)
+        self.assertNotIn("X-Msg-Cc-Add", names)
         self.assertNotIn("Received", names)
         self.assertNotIn("From", names)
 

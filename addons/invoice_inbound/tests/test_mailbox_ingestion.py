@@ -33,7 +33,7 @@ class TestMailboxIngestion(TransactionCase):
         cls.Invoice = cls.env["invoice.inbound"]
         cls.mailbox_cls = type(cls.env["ms.graph.mailbox"])
         cls.pdf = build_pdf([("factur-x.xml", CII_XML)])
-        cls.env["ir.config_parameter"].sudo().set_param(
+        cls.env["ir.config_parameter"].sudo().set_str(
             "invoice_inbound.mailbox", "rechnung@example.com"
         )
 
@@ -59,13 +59,13 @@ class TestMailboxIngestion(TransactionCase):
     # ------------------------------------------------------------------
 
     def test_no_mailbox_configured_touches_nothing(self):
-        self.env["ir.config_parameter"].sudo().set_param("invoice_inbound.mailbox", "")
+        self.env["ir.config_parameter"].sudo().set_str("invoice_inbound.mailbox", "")
         mocks = self._patch_mailbox()
         self.Invoice._cron_fetch_mailbox()
         mocks["_list_messages"].assert_not_called()
 
     def test_the_configured_folder_is_the_one_listed(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_str(
             "invoice_inbound.folder", "AAMkFolderId"
         )
         mocks = self._patch_mailbox()
@@ -140,7 +140,7 @@ class TestMailboxIngestion(TransactionCase):
     # ------------------------------------------------------------------
 
     def test_the_message_is_marked_read_and_moved_when_configured(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_str(
             "invoice_inbound.processed_folder", "archive"
         )
         mocks = self._patch_mailbox()
@@ -149,7 +149,7 @@ class TestMailboxIngestion(TransactionCase):
         self.assertEqual(mocks["_move_message"].call_args.args[2], "archive")
 
     def test_without_a_processed_folder_the_message_is_only_marked_read(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_str(
             "invoice_inbound.processed_folder", ""
         )
         mocks = self._patch_mailbox()
@@ -158,7 +158,7 @@ class TestMailboxIngestion(TransactionCase):
         mocks["_move_message"].assert_not_called()
 
     def test_a_failed_mark_read_does_not_move_the_message(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_str(
             "invoice_inbound.processed_folder", "archive"
         )
         mocks = self._patch_mailbox(_mark_read=(False, "ErrorItemNotFound"))

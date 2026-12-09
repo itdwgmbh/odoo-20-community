@@ -1,6 +1,6 @@
 {
     "name": "Microsoft Graph Base",
-    "version": "19.0.2.1.0",
+    "version": "20.0.2.1.0",
     "category": "Tools",
     "summary": "Entra ID authentication + low-level request layer for Microsoft Graph",
     "description": """
@@ -22,7 +22,7 @@
     "author": "IT-DW GmbH",
     "license": "LGPL-3",
     "depends": ["base"],
-    "external_dependencies": {"python": ["cryptography", "jwt"]},
+    "external_dependencies": {"python": ["cryptography", "PyJWT"]},
     "installable": True,
     "application": False,
     "auto_install": False,
