@@ -50,7 +50,7 @@ class _Jwks:
             self.fetched_at = now
         if kid not in self.keys:
             raise jwt.PyJWKClientError(f"No signing key for kid {kid!r}")
-        return self.keys[kid].key
+        return self.keys[kid]
 
     def _fetch(self):
         response = requests.get(self.url, timeout=_JWKS_TIMEOUT, allow_redirects=False)
@@ -62,7 +62,7 @@ class _Jwks:
         return {
             key.key_id: key
             for key in jwt.PyJWKSet.from_dict(data).keys
-            if key.key_id and key.public_key_use in ("sig", None)
+            if key.key_id and key.key_type != "oct" and key.public_key_use in ("sig", None)
         }
 
 
@@ -108,10 +108,11 @@ class IrHttp(models.AbstractModel):
             if not issuer:
                 raise jwt.InvalidIssuerError("Untrusted issuer")
             kid = jwt.get_unverified_header(token).get("kid")
+            key = _jwks(issuer.jwks_url).signing_key(kid)
             claims = jwt.decode(
                 token,
-                _jwks(issuer.jwks_url).signing_key(kid),
-                algorithms=["RS256"],
+                key.key,
+                algorithms=[key.algorithm_name],
                 issuer=issuer.issuer,
                 audience=env.cr.dbname,
                 options={"require": ["exp", "iss", "aud"]},
