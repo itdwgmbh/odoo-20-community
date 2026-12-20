@@ -1,0 +1,36 @@
+// IT-DW corporate identity for frontend pages (login, signup, portal).
+// Loaded before bootstrap_overridden_frontend.scss so these values win over
+// the `!default` Bootstrap and Odoo frontend values. Tokens follow
+// https://www.it-dw.com/ci and the web-ui application styles.
+
+$itdw-gray-50:  #F7F7F4;
+$itdw-gray-100: #F2F3EF;
+$itdw-gray-200: #E7E8E3;
+$itdw-gray-300: #DCDDD7;
+$itdw-gray-700: #454B4E;
+$itdw-gray-900: #202427;
+
+$body-bg: $itdw-gray-50 !default;
+$body-color: $itdw-gray-900 !default;
+$line-height-base: 1.6 !default;
+
+$headings-font-family: $o-headings-font-family !default;
+$headings-font-weight: 400 !default;
+$headings-line-height: 1.2 !default;
+
+$border-color: $itdw-gray-200 !default;
+$border-radius: .5rem !default;
+$border-radius-sm: .1875rem !default;
+$border-radius-lg: .5rem !default;
+
+$btn-font-weight: 600 !default;
+$input-border-color: $itdw-gray-300 !default;
+$input-focus-border-color: $itdw-red !default;
+$focus-ring-color: rgba($itdw-red, .15) !default;
+
+$table-th-font-weight: 600 !default;
+$table-border-color: $itdw-gray-200 !default;
+$table-striped-bg: $itdw-gray-50 !default;
+
+$dropdown-border-color: $itdw-gray-200 !default;
+$card-border-color: $itdw-gray-200 !default;

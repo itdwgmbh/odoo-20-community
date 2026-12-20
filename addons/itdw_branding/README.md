@@ -25,6 +25,21 @@ Armata (headings) and Open Sans (body) are self-hosted under `static/src/fonts`.
 `$o-system-fonts` is overridden rather than `$o-font-family-sans-serif`, because
 the frontend derives its own `$font-family-sans-serif` from `$o-system-fonts`.
 
+## Frontend
+
+Login, signup and portal pages follow the web-ui application layout: white
+header with a hairline border, warm-gray page, Armata headings at weight 400 and
+a charcoal footer with the slogan instead of the copyright line and the Odoo
+promotion.
+
+- `itdw_frontend_variables.scss` sets frontend Bootstrap values before
+  `bootstrap_overridden_frontend.scss`.
+- `itdw_colors.scss` also sets html_editor's `base-1` palette and gray scale.
+  The frontend derives its primary, secondary and `bg-*` colors from them.
+- Portal compiles its own `$body-bg` first, so `itdw_frontend.scss` sets the page
+  color on `--body-bg`.
+- Templates inherit only `web.*` layouts, so the module works without portal.
+
 ## Web client
 
 - `itdw_appsbar` — vertical app sidebar with the IT-DW logo. Hidden on small

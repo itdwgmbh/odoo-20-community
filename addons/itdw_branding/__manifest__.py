@@ -1,6 +1,6 @@
 {
     "name": "IT-DW Branding",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Customizations",
     "summary": "IT-DW corporate identity for the Odoo backend, login, emails and reports",
     "description": """
@@ -10,6 +10,8 @@ Applies IT-DW corporate identity (https://www.it-dw.com/ci) across Odoo:
   tokens (red #B92025, gray #6C6E70, dark #333333; lightened in dark mode)
 - Self-hosted Armata (headings) and Open Sans (body) webfonts
 - Apps sidebar and fullscreen apps menu replacing Odoo's dropdown list
+- Frontend pages (login, portal) with the white header, warm-gray page,
+  Armata headings and the charcoal footer carrying the IT-DW slogan
 - Branded mail notification layout footer
 - Activity-assignment email enriched with the activity note
 - Company logo seeded from the IT-DW logo shipped under static assets
@@ -26,6 +28,7 @@ Applies IT-DW corporate identity (https://www.it-dw.com/ci) across Odoo:
         "data/itdw_branding_activity.xml",
         "data/itdw_branding_company.xml",
         "data/itdw_branding_favicon.xml",
+        "data/itdw_branding_frontend.xml",
     ],
     "assets": {
         # Load BEFORE Odoo's primary_variables.scss so our values become the
@@ -84,9 +87,19 @@ Applies IT-DW corporate identity (https://www.it-dw.com/ci) across Odoo:
             "itdw_branding/static/src/webclient/webclient.xml",
             "itdw_branding/static/src/webclient/navbar/navbar.xml",
         ],
+        # Frontend Bootstrap values load before Odoo's frontend overrides,
+        # which declare theirs with `!default`.
+        "web._assets_frontend_helpers": [
+            (
+                "before",
+                "web/static/src/scss/bootstrap_overridden_frontend.scss",
+                "itdw_branding/static/src/scss/itdw_frontend_variables.scss",
+            ),
+        ],
         # Login / portal and QWeb PDF reports pick up the same faces.
         "web.assets_frontend": [
             "itdw_branding/static/src/scss/itdw_fonts.scss",
+            "itdw_branding/static/src/scss/itdw_frontend.scss",
         ],
         "web.report_assets_common": [
             "itdw_branding/static/src/scss/itdw_fonts.scss",

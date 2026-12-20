@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Replace the copyright line and the Odoo promotion with the IT-DW slogan. -->
+    <template id="itdw_branding_frontend_layout" inherit_id="web.frontend_layout">
+        <xpath expr="//footer[@id='bottom']" position="attributes">
+            <attribute name="t-attf-class">itdw_footer o_footer</attribute>
+        </xpath>
+        <xpath expr="//div[@name='footer_copyright_col']" position="attributes">
+            <attribute name="class" remove="text-muted" separator=" "/>
+        </xpath>
+        <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name" lang="de">Wir machen IT. Und denken mit.</span>
+        </xpath>
+        <xpath expr="//t[@t-call='web.brand_promotion']/.." position="replace"/>
+    </template>
+
+    <!-- The login card keeps the database manager link and drops the Odoo promotion. -->
+    <template id="itdw_branding_login_layout" inherit_id="web.login_layout">
+        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=auth']" position="replace"/>
+        <xpath expr="//a[@href='/web/database/manager']" position="attributes">
+            <attribute name="class" remove="border-end pe-2 me-1" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

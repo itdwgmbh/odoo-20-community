@@ -1,0 +1,107 @@
+// IT-DW chrome for frontend pages: white header, warm-gray page and the
+// charcoal footer with the slogan, following the web-ui application layout.
+
+// Portal compiles its own Bootstrap body background before these variables,
+// so the page color is set on the custom property.
+:root,
+[data-bs-theme="light"] {
+    --body-bg: #{$itdw-gray-50};
+}
+
+#wrapwrap > header .navbar {
+    background-color: $white !important;
+    border-bottom: 1px solid $itdw-gray-200;
+}
+
+#wrapwrap > header .navbar-brand.logo img {
+    height: 2.5rem;
+    width: auto;
+}
+
+#wrapwrap > main {
+    flex: 1 0 auto;
+}
+
+#wrapwrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+footer.itdw_footer {
+    background-color: $itdw-gray-900;
+    color: $white;
+    font-size: .875rem;
+
+    .btn-light {
+        background-color: transparent;
+        border-color: rgba($white, .35);
+        color: $white;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid $itdw-red;
+    outline-offset: 2px;
+}
+
+.btn:focus-visible {
+    box-shadow: 0 0 0 4px rgba($itdw-red, .3);
+}
+
+// Portal document lists render as white tables with hairline borders.
+.o_portal_my_doc_table {
+    background-color: $white;
+    border: 1px solid $itdw-gray-200;
+    border-radius: $border-radius;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+
+    --table-border-color: #{$itdw-gray-200};
+
+    thead th {
+        background-color: $itdw-gray-100;
+        border-bottom: 1px solid $itdw-gray-200;
+    }
+
+    > :not(caption) > * > * {
+        padding: .6rem .8rem;
+    }
+
+    tbody tr:last-child > * {
+        border-bottom: 0;
+    }
+}
+
+// Portal home entries render as outlined cards that pick up the brand red.
+.o_portal_cards {
+    gap: .75rem;
+}
+
+.o_portal_docs .o_portal_icon {
+    display: none !important;
+}
+
+.o_portal_docs .o_portal_index_card > a .opacity-75 {
+    color: $itdw-gray-700 !important;
+    opacity: 1 !important;
+}
+
+.o_portal_docs .o_portal_index_card > a {
+    background-color: $white;
+    border: 1px solid $itdw-gray-200;
+    border-radius: $border-radius;
+    transition: border-color .2s ease, background-color .2s ease;
+
+    &:hover {
+        border-color: $itdw-red;
+        background-color: $itdw-gray-50;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_portal_docs .o_portal_index_card > a {
+        transition: none;
+    }
+}

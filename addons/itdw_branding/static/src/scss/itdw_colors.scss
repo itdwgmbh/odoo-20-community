@@ -44,6 +44,34 @@ $o-brand-secondary: $itdw-gray !default;
 
 $o-action: $itdw-red !default;
 
+// Frontend palette (login, portal). html_editor derives the frontend
+// Bootstrap primary and secondary colors and the button colors from it;
+// its default secondary is a beige-orange.
+$o-color-palettes: (
+    'base-1': (
+        'o-color-1': $itdw-red,
+        'o-color-2': $itdw-gray,
+        'o-color-3': #F7F7F4,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #202427,
+    ),
+) !default;
+
+// Frontend gray scale (bg-100 on the login page, borders, muted surfaces).
+$o-base-gray-color-palette: (
+    'white': #FFFFFF,
+    '100': #F2F3EF,
+    '200': #E7E8E3,
+    '300': #DCDDD7,
+    '400': #CED4DA,
+    '500': #72776F,
+    '600': #62676B,
+    '700': #454B4E,
+    '800': #303638,
+    '900': #202427,
+    'black': #000000,
+) !default;
+
 // Semantic status colors — drive btn-success/btn-info/btn-warning/btn-danger,
 // alert-*, badge-*, and the Bootstrap theme-color map.
 $o-success: $itdw-success !default;
