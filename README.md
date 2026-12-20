@@ -24,6 +24,8 @@ A `*` after an `ODOO_ADDONS_PATH` entry marks an optional mount: Odoo skips it w
 
 The IT-DW addons are bundled under `/opt/odoo-bundled-addons`; each has a README under `addons/`.
 
+PDF engines: wkhtmltopdf is Odoo's default. Paper Muncher is included; install `base_report_paper_muncher` to use it.
+
 ## Supply chain
 
 Published images carry an SBOM and SLSA provenance attestation, and a keyless cosign signature.

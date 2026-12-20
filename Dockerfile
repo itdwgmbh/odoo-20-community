@@ -25,6 +25,24 @@ COPY ./requirements.txt /tmp/
 RUN pip3 install --no-cache-dir --break-system-packages \
     --target=/opt/pip-packages -r /tmp/requirements.txt
 
+# Paper Muncher PDF engine for base_report_paper_muncher. Upstream publishes
+# amd64 packages only; this runs upstream's trixie packaging recipe per arch.
+FROM debian:trixie AS paper-muncher
+
+ARG PAPER_MUNCHER_VERSION=v0.11.0
+ENV CUTEKIT_ALLOW_ROOT=1 NO_URING=1
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates git && \
+    git clone --depth 1 --branch "${PAPER_MUNCHER_VERSION}" \
+      https://github.com/odoo/paper-muncher /src
+WORKDIR /src
+RUN ./ck tools setup && \
+    ./ck package --props:async=epoll --release --layout=deb \
+      --prefix=/opt/paper-muncher --staging=/deb \
+      --maintainer='Odoo S.A. <info@odoo.com>' \
+      --output=/paper-muncher.deb paper-muncher
+
 # Runtime stage
 FROM debian:trixie-slim
 
@@ -46,6 +64,7 @@ ENV LANG=C.UTF-8 \
     PYTHONPATH=/opt/pip-packages:/usr/lib/python3/dist-packages
 
 COPY vendor/wkhtmltox_${TARGETARCH}.deb /tmp/wkhtmltox.deb
+COPY --from=paper-muncher /paper-muncher.deb /tmp/paper-muncher.deb
 
 # PostgreSQL 18 client from PGDG: trixie ships 17, but pg_dump must be at
 # least the server major it dumps from (deployments run PostgreSQL 18).
@@ -119,7 +138,9 @@ RUN apt-get update && \
     xfonts-base && \
     # wkhtmltopdf with patched Qt (upstream bookworm build)
     dpkg -i /tmp/wkhtmltox.deb && \
-    rm /tmp/wkhtmltox.deb && \
+    # Odoo finds it at /opt/paper-muncher/bin without a PATH entry
+    apt-get install -y --no-install-recommends /tmp/paper-muncher.deb && \
+    rm /tmp/wkhtmltox.deb /tmp/paper-muncher.deb && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
