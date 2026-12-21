@@ -1,6 +1,6 @@
 {
     "name": "IT-DW Branding",
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.3.1",
     "category": "Customizations",
     "icon": "/itdw_branding/static/src/img/favicon.svg",
     "summary": "IT-DW corporate identity for the Odoo backend, login, emails and reports",
@@ -18,7 +18,7 @@ Applies IT-DW corporate identity (https://www.it-dw.com/ci) across Odoo:
 - Activity-assignment email enriched with the activity note
 - IT-DW SVG company logo for the portal, login, emails and reports
 - On neutralized databases, swaps favicon, appsbar logo and
-  /web/binary/company_logo for TEST-marked variants so prod and staging are
+  company logo for TEST-marked variants so prod and staging are
   visually distinct
 """,
     "author": "IT-DW GmbH",

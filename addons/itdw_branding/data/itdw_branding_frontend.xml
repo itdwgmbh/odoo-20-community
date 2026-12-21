@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Apply after portal replaces the default header with its navbar. -->
+    <template id="frontend_logo" inherit_id="web.frontend_layout" priority="25">
+        <xpath expr="//header[@id='top']//img" position="attributes">
+            <attribute name="t-attf-src"/>
+            <attribute name="t-att-src">'/logo.svg?company=%s' % res_company.id</attribute>
+        </xpath>
+    </template>
+
+    <template id="identity_logo" inherit_id="web.check_identity">
+        <xpath expr="//div[hasclass('oe_check_identity_form')]//img" position="attributes">
+            <attribute name="t-attf-src">/logo.svg?company={{ env.company.id }}</attribute>
+        </xpath>
+    </template>
+
     <!-- Replace the copyright line with the IT-DW slogan and the Odoo promotion with the imprint and privacy links. -->
     <template id="itdw_branding_frontend_layout" inherit_id="web.frontend_layout">
         <xpath expr="//footer[@id='bottom']" position="attributes">
@@ -21,6 +35,9 @@
 
     <!-- The login card keeps the database manager link and drops the Odoo promotion. -->
     <template id="itdw_branding_login_layout" inherit_id="web.login_layout">
+        <xpath expr="//img[@t-attf-src]" position="attributes">
+            <attribute name="t-attf-src">/logo.svg{{ '?dbname='+db if db else '' }}</attribute>
+        </xpath>
         <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=auth']" position="replace"/>
         <xpath expr="//a[@href='/web/database/manager']" position="attributes">
             <attribute name="class" remove="border-end pe-2 me-1" separator=" "/>

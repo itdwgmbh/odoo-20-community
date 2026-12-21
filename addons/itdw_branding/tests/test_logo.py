@@ -13,9 +13,12 @@ class TestCompanyLogo(HttpCase):
         self.assertEqual(module.icon_image.mimetype, "image/svg+xml")
         self.authenticate(None, None)  # Select the database as an anonymous visitor.
 
+        login = etree.HTML(self.url_open("/web/login").content)
+        self.assertEqual(login.xpath("//img[@alt='Logo']/@src")[0].split("?")[0], "/logo.svg")
+        self.assertEqual(self.url_open(f"/logo.png?company={company.id}").status_code, 404)
         for neutralized in (False, True):
             params.set_bool("database.is_neutralized", neutralized)
-            for url in ("/web/binary/company_logo", "/logo", f"/logo.png?company={company.id}"):
+            for url in ("/web/binary/company_logo", "/logo.svg", f"/logo.svg?company={company.id}"):
                 with self.subTest(neutralized=neutralized, url=url):
                     response = self.url_open(url)
                     self.assertEqual(response.status_code, 200)

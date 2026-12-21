@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <template id="notification_logo" inherit_id="mail.mail_notification_light">
+            <xpath expr="//img[@t-att-alt]" position="attributes">
+                <attribute name="t-att-src">'/logo.svg?company=%s' % company.id</attribute>
+            </xpath>
+        </template>
+
         <!--
             Apply IT-DW corporate identity (https://www.it-dw.com/ci) to Odoo's
             standard notification layout. This affects every transactional email

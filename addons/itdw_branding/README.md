@@ -71,13 +71,13 @@ argument is quoted, gets prefixed, and silently invalidates the whole
 ## Neutralized databases
 
 When `database.is_neutralized` is set (by `odoo-bin neutralize`), the favicon,
-the appsbar and apps-menu logo, and `/web/binary/company_logo` swap to
+the appsbar, apps menu and company logo switch to
 TEST-badged variants. The parameter is read through the ORM cache, so a value
 changed on a running server takes effect after a restart.
 
 ## Company logo
 
-The main company uses the IT-DW SVG. Odoo serves the same vector image at
-`/web/binary/company_logo`, `/logo` and `/logo.png` even though the last URL
-ends in .png. Version 20.0.1.3.0 replaces the bundled PNG on existing databases.
-Custom company logos set in Settings → Companies survive upgrades.
+Login, portal, identity confirmation and notification emails use `/logo.svg`.
+Odoo's page previews request the same image through `/web/binary/company_logo`.
+The upgrade replaces only the bundled company logo. Custom logos set in
+Settings → Companies survive upgrades.

@@ -12,7 +12,7 @@ NEUTRALIZED_LOGO = "itdw_branding/static/src/img/itdw_logo_neutralized.svg"
 
 
 class ItdwBrandingBinary(Binary):
-    @http.route()
+    @http.route(["/web/binary/company_logo", "/logo.svg"])
     def company_logo(self, dbname=None, **kw):
         if request.db and self._itdw_is_neutralized():
             try:
