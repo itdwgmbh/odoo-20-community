@@ -1,41 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="email_signature">
-        <br/><br/>
-        <p>Mit freundlichen Grüßen / Kind regards<br/><br/></p>
-        <p>IT-DW GmbH ∙ Hinterbuch 1 ∙ 78194 Immendingen<br/>
-        Tel.: +49 7462 35997 ∙ E-Mail: business@it-dw.com<br/>
-        Web: https://it-dw.com ∙ Geschäftsführer: Daniel Waldmann<br/>
-        Amtsgericht Stuttgart HRB 773743 ∙ USt-IdNr. DE329490881</p>
-    </template>
+    <data>
+        <template id="notification_logo" inherit_id="mail.mail_notification_light">
+            <xpath expr="//img[@t-att-alt]" position="attributes">
+                <attribute name="t-att-src">'/logo.svg?company=%s' % company.id</attribute>
+            </xpath>
+        </template>
 
-    <template id="email_layout">
-        <div t-out="message.body"/>
-        <t t-call="itdw_branding.email_signature"/>
-    </template>
+        <!--
+            Apply IT-DW corporate identity (https://www.it-dw.com/ci) to Odoo's
+            standard notification layout. This affects every transactional email
+            that goes through mail_notification_layout — activity assignments,
+            chatter messages, password resets, and any mail.template that sets
+            email_layout_xmlid="mail.mail_notification_layout".
 
-    <template id="notification_light" inherit_id="mail.mail_notification_light">
-        <xpath expr="//html" position="replace">
-            <t t-call="itdw_branding.email_layout"/>
-        </xpath>
-    </template>
+            The CTA button color is driven by company.email_secondary_color,
+            seeded in itdw_branding_company.xml — the standard layout already
+            reads that field.
+        -->
+        <template id="itdw_branding_notification_layout" inherit_id="mail.mail_notification_layout">
 
-    <!-- Keep document actions and the per-recipient unsubscribe link for followers. -->
-    <template id="itdw_branding_notification_layout" inherit_id="mail.mail_notification_layout">
-        <xpath expr="//t[@t-call='mail.notification_preview']" position="replace"/>
-        <xpath expr="//t[@t-set='show_header']" position="attributes">
-            <attribute name="t-value">has_button_access and (email_notification_force_header or email_notification_allow_header)</attribute>
-        </xpath>
-        <xpath expr="//t[@name='o_signature']" position="replace">
-            <t name="o_signature"/>
-        </xpath>
-        <xpath expr="//div[@t-if='show_footer']/b" position="replace"/>
-        <xpath expr="//div[@t-if='show_footer']/p" position="replace"/>
-        <xpath expr="//span[@id='mail_unfollow']/.." position="replace">
-            <span t-if="show_footer and show_unfollow" id="mail_unfollow">
-                <a href="/mail/unfollow">Benachrichtigungen abbestellen</a>
-            </span>
-            <t t-call="itdw_branding.email_signature"/>
-        </xpath>
-    </template>
+            <!-- Replace the "Powered by Odoo" footer line with the sending company -->
+            <xpath expr="//span[@id='mail_unfollow']/.." position="replace">
+                <div t-if="show_footer" style="color: #555555; font-size: 11px; margin-top: 4px;">
+                    Sent by <t t-out="company.name"/>
+                    <span t-if="show_unfollow" id="mail_unfollow">
+                        | <a href="/mail/unfollow" style="text-decoration: none; color: #555555;">Unfollow</a>
+                    </span>
+                </div>
+            </xpath>
+
+        </template>
+    </data>
 </odoo>
