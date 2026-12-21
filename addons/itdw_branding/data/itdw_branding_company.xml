@@ -10,7 +10,7 @@
             <field
                 name="logo"
                 type="bytes"
-                file="itdw_branding/static/src/img/itdw_logo.png"
+                file="itdw_branding/static/src/img/itdw_logo.svg"
             />
         </record>
     </data>

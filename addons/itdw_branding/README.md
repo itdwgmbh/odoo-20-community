@@ -77,5 +77,7 @@ changed on a running server takes effect after a restart.
 
 ## Company logo
 
-`res.company.logo` is seeded on install only (`noupdate="1"`), so replacing the
-logo in Settings → Companies survives later module upgrades.
+The main company uses the IT-DW SVG. Odoo serves the same vector image at
+`/web/binary/company_logo`, `/logo` and `/logo.png` even though the last URL
+ends in .png. Version 20.0.1.3.0 replaces the bundled PNG on existing databases.
+Custom company logos set in Settings → Companies survive upgrades.

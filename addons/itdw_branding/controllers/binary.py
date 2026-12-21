@@ -8,7 +8,7 @@ from odoo.tools.misc import file_path
 
 _logger = logging.getLogger(__name__)
 
-NEUTRALIZED_LOGO = "itdw_branding/static/src/img/itdw_logo_neutralized.png"
+NEUTRALIZED_LOGO = "itdw_branding/static/src/img/itdw_logo_neutralized.svg"
 
 
 class ItdwBrandingBinary(Binary):
