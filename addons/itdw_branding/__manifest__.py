@@ -1,6 +1,6 @@
 {
     "name": "IT-DW Branding",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "category": "Customizations",
     "summary": "IT-DW corporate identity for the Odoo backend, login, emails and reports",
     "description": """
@@ -11,7 +11,8 @@ Applies IT-DW corporate identity (https://www.it-dw.com/ci) across Odoo:
 - Self-hosted Armata (headings) and Open Sans (body) webfonts
 - Apps sidebar and fullscreen apps menu replacing Odoo's dropdown list
 - Frontend pages (login, portal) with the white header, warm-gray page,
-  Armata headings and the charcoal footer carrying the IT-DW slogan
+  Armata headings and the charcoal footer carrying the IT-DW slogan and the
+  imprint and privacy links
 - Branded mail notification layout footer
 - Activity-assignment email enriched with the activity note
 - Company logo seeded from the IT-DW logo shipped under static assets

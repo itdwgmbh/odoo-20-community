@@ -38,6 +38,20 @@ footer.itdw_footer {
         border-color: rgba($white, .35);
         color: $white;
     }
+
+    // Portal colors every link with an !important primary color.
+    .itdw_footer_links a {
+        color: $white !important;
+        text-decoration: none;
+
+        & + a {
+            margin-left: 1.5rem;
+        }
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
 }
 
 :focus-visible {

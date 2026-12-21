@@ -29,8 +29,8 @@ the frontend derives its own `$font-family-sans-serif` from `$o-system-fonts`.
 
 Login, signup and portal pages follow the web-ui application layout: white
 header with a hairline border, warm-gray page, Armata headings at weight 400 and
-a charcoal footer with the slogan instead of the copyright line and the Odoo
-promotion.
+a charcoal footer with the slogan instead of the copyright line and links to
+the it-dw.com imprint and privacy policy instead of the Odoo promotion.
 
 - `itdw_frontend_variables.scss` sets frontend Bootstrap values before
   `bootstrap_overridden_frontend.scss`.
