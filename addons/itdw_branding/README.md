@@ -59,12 +59,12 @@ argument is quoted, gets prefixed, and silently invalidates the whole
 
 ## Emails
 
-- CTA button colors come from `res.company.email_secondary_color` and
-  `email_primary_color`, written on install and on every upgrade.
-- The notification footer names the sending company instead of Odoo. Odoo 20
-  renders that footer only when the sender passes
-  `email_notification_allow_footer` or `email_notification_force_footer` in the
-  context; by default no footer is emitted at all.
+- Odoo stores template bodies as HTML. At MIME construction the mail server
+  uses Odoo's plain-text rendering as the only body, including for Microsoft
+  Graph. Attachments are unchanged.
+- The two notification layouts and the invoice layout share the IT-DW
+  signature. Use visible absolute URLs in template text so action links
+  appear inline in the message.
 - Activity-assignment mails append the activity note, falling back to the
   activity type's `default_note`.
 
@@ -77,7 +77,7 @@ changed on a running server takes effect after a restart.
 
 ## Company logo
 
-Login, portal, identity confirmation and notification emails use `/logo.svg`.
+Login, portal and identity confirmation use `/logo.svg`.
 Odoo's page previews request the same image through `/web/binary/company_logo`.
 The upgrade replaces only the bundled company logo. Custom logos set in
 Settings → Companies survive upgrades.

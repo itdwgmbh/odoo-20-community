@@ -1,6 +1,6 @@
 {
     "name": "IT-DW Branding",
-    "version": "20.0.1.3.1",
+    "version": "20.0.1.4.0",
     "category": "Customizations",
     "icon": "/itdw_branding/static/src/img/favicon.svg",
     "summary": "IT-DW corporate identity for the Odoo backend, login, emails and reports",
@@ -14,9 +14,9 @@ Applies IT-DW corporate identity (https://www.it-dw.com/ci) across Odoo:
 - Frontend pages (login, portal) with the white header, warm-gray page,
   Armata headings and the charcoal footer carrying the IT-DW slogan and the
   imprint and privacy links
-- Branded mail notification layout footer
+- Plain-text mail with the IT-DW invoice footer
 - Activity-assignment email enriched with the activity note
-- IT-DW SVG company logo for the portal, login, emails and reports
+- IT-DW SVG company logo for the portal, login and reports
 - On neutralized databases, swaps favicon, appsbar logo and
   company logo for TEST-marked variants so prod and staging are
   visually distinct
